@@ -86,4 +86,4 @@ Semester: 1/2025
 
 | Method | Endpoint | Description | Parameters |
 | :--- | :--- | :--- | :--- |
-| POST | `/uploadImage` | For uploading image file (e.g., profile, news, comment). | `RequestParam: "image" (as MultipartFile)` |
+| POST | `/uploadImage` | For uploading image file ( profile, news, comment). | `RequestParam: "image" (as MultipartFile)` |
