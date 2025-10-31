@@ -1,1 +1,189 @@
-# Testreadmee
+# Red Hair - Anti Fake News System
+
+---
+The Project for SE331 Component-Based Software Development 
+where the users can post news, comments and vote the news as fake or not fake.
+
+This repository is meant for developing **Backend** for the project.
+
+Course code: 953331
+
+Semester: 1/2025
+
+
+## Team members:
+
+- 652115050 - Siraphop Guntiya (Sec - 701)
+- 662115510 - Min Thant Ko (Sec - 701)
+- 662115515 - Saw Rory Yin (Sec - 701)
+
+---
+
+## Deployed link
+
+- Frontend: http://54.167.67.248:8001
+- Backend (phpMyAdmin) : http://98.93.147.121:9000
+
+*Deployed using AWS EC2.*
+
+---
+
+## Api Endpoints
+(My writing seems messy, I should have used table format :")
+
+### Authentication
+
+    POST    "/api/v1/auth/register"
+For account registering. 
+
+RequestBody: RegisterRequest
+
+    POST    "/api/v1/auth/authenticate"
+For authentication in login. 
+
+RequestBody: AuthenticationRequest
+
+---
+
+### News
+    GET     "/news"
+For fetching all visible news. 
+
+ReqParam : "status", "searchBy", "search", "page", "size"
+
+
+
+
+    GET     "/admin/news"
+For fetching all news including deleted ones. Need Authentication as Admin. 
+
+ReqParam : "status", "searchBy", "search", "page", "size"
+
+
+
+
+    GET     "/news/{id}"                
+For fetching specific news by news ID. 
+
+PathVariable: "id"
+
+
+
+
+    POST    "/news"
+For posting news. 
+
+RequestBody: News
+
+
+
+
+    DELETE  "/news/{id}"             
+For deleting specific news by ID permanently. 
+
+PathVariable: "id"
+
+
+
+
+    POST    "/news/{id}/toggle-delete  
+For soft deleting and undo-deleting news 
+
+PathVariable: "id" 
+
+RequestBody: News
+
+---
+
+### Comments
+
+    GET     "/news/{id}/comments"
+For getting only visible comments for users. 
+
+PathVariable: "id" #newsId
+RequestParam: "size", "page"
+
+
+
+
+    GET     "/admin/news/{id}/comments"
+For getting all news including deleted ones by admin. 
+
+PathVariable: "id" #newsId 
+
+RequestParam: "size", "page"
+
+
+
+
+    POST    "/news/{newsId}/comments
+For posting comment in specific news. 
+
+PathVariable: "newsId" 
+
+RequestParam: "authorId" 
+
+RequestBody: Comment
+
+
+
+
+    DELETE  "/comments/{id}"
+For deleting comment permanently. 
+
+PathVariable: "id"
+
+
+
+
+    POST    "/comments/{id}/toggle-delete"
+For soft deleting comments. Only admin can see deleted comments. 
+
+PathVariable: "id" 
+
+RequestBody: Comment
+
+---
+
+### User Profile
+
+    GET     "/users/profiles"
+For getting all user profiles by admin. 
+
+RequestParam: "_limit", "_page"
+
+
+
+    
+    GET     "users/profiles/{id}"
+For getting specific user profile. At first, it is also used to retrieve own profile by user,
+but for security concern about changing id in URL and observing other profiles, it is separated as another endpoint. 
+
+PathVariable: "id"
+
+
+
+
+    PUT     "/users/profiles/{id}"
+For Updating roles (performed by admin). 
+
+PathVariable: "id"
+RequestBody: List<Role>
+
+
+
+
+    GET     "/profiles/me"
+For getting own profile. It is validated by using authentication from header, 
+so users can view only his/her own profile.
+
+
+
+
+    PUT     "/profiles/me"
+For edit profile details. 
+
+RequestBody: UserProfile
+
+---
+ 
